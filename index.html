@@ -190,32 +190,80 @@
       </section>
 
       <section class="contact-section section-shell" id="contact" aria-labelledby="contact-title">
-        <div class="contact-intro" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-line"></span> GET IN TOUCH</p>
-          <h2 id="contact-title">Let’s make your<br><span>next idea clearer.</span></h2>
-          <p>Have a website idea, a technical question, or just want to connect? Send me a note and tell me what you’re working on.</p>
-          <div class="contact-details">
-            <a href="mailto:frankylinelunganyi@gmail.com"><span class="contact-detail-icon" aria-hidden="true">@</span><span><small>EMAIL</small><strong>frankylinelunganyi@gmail.com</strong></span></a>
-            <a href="tel:+254742156809"><span class="contact-detail-icon" aria-hidden="true">↗</span><span><small>PHONE</small><strong>+254 742 156 809</strong></span></a>
-            <div class="contact-location"><span class="contact-detail-icon" aria-hidden="true">⌖</span><span><small>LOCATION</small><strong>Nairobi, Kenya</strong></span></div>
-          </div>
-        </div>
+  <div class="contact-intro" data-reveal>
+    <p class="eyebrow"><span class="eyebrow-line"></span> GET IN TOUCH</p>
+    <h2 id="contact-title">Let’s make your<br><span>next idea clearer.</span></h2>
+    <p>Have a website idea, a technical question, or just want to connect? Send me a note and tell me what you’re working on.</p>
 
-        <div class="contact-form-card" data-reveal>
-          <form id="contact-form" action="mailto:frankylinelungayi@gmail.com" method="post" enctype="text/plain">
-            <div class="form-heading"><h3>Tell me about it</h3><p>Fields marked with * are required.</p></div>
-            <div class="form-row">
-              <div class="form-field"><label for="name">Your name <span>*</span></label><input id="name" name="name" type="text" autocomplete="name" placeholder="Frank Ceede" required></div>
-              <div class="form-field"><label for="email">Email address <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="ceede@example.com" required></div>
-            </div>
-            <div class="form-field"><label for="interest">What would you like to discuss?</label><select id="interest" name="interest"><option value="Website design or development">Website design or development</option><option value="Interactive web experience">Interactive web experience</option><option value="Technical or engineering project">Technical or engineering project</option><option value="Something else">Something else</option></select></div>
-            <div class="form-field"><label for="message">A few details <span>*</span></label><textarea id="message" name="message" rows="5" placeholder="Tell me a little about your idea..." required></textarea></div>
-            <button class="button button-primary form-submit" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
-            <p class="form-note">This form opens your email app with a draft. Your message is only sent when you choose to send it.</p>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+    <div class="contact-details">
+      <a href="mailto:frankylinelunganyi@gmail.com">
+        <span class="contact-detail-icon" aria-hidden="true">@</span>
+        <span><small>EMAIL</small><strong>frankylinelunganyi@gmail.com</strong></span>
+      </a>
+      <a href="tel:+254742156809">
+        <span class="contact-detail-icon" aria-hidden="true">↗</span>
+        <span><small>PHONE</small><strong>+254 742 156 809</strong></span>
+      </a>
+      <div class="contact-location">
+        <span class="contact-detail-icon" aria-hidden="true">⌖</span>
+        <span><small>LOCATION</small><strong>Nairobi, Kenya</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-card" data-reveal>
+    <form id="contact-form" action="https://formsubmit.co/ajax/frankylinelunganyi@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New portfolio enquiry for Frank Ceede">
+      <input type="hidden" name="_template" value="table">
+
+      <div class="form-heading">
+        <h3>Tell me about it</h3>
+        <p>Fields marked with * are required.</p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="name">Your name <span>*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Frank Ceede" required>
         </div>
-      </section>
+        <div class="form-field">
+          <label for="email">Email address <span>*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="ceede@example.com" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="whatsapp-number">WhatsApp phone number <span>*</span></label>
+        <input id="whatsapp-number" name="whatsapp_number" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" required>
+      </div>
+
+      <div class="form-field">
+        <label for="message">Describe the details <span>*</span></label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell me a little about your idea or project..." required></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="interest">What would you like to discuss? <span>*</span></label>
+        <select id="interest" name="interest" required>
+          <option value="" disabled selected>Select a topic</option>
+          <option value="Website design or development">Website design or development</option>
+          <option value="Interactive web experience">Interactive web experience</option>
+          <option value="Technical or engineering project">Technical or engineering project</option>
+          <option value="Collaboration or opportunity">Collaboration or opportunity</option>
+          <option value="Something else">Something else</option>
+        </select>
+      </div>
+
+      <button class="button button-primary form-submit" type="submit">
+        <span class="submit-label">Send enquiry</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <p class="form-note">Information delivered successfully.You will get feed in a short while</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
     </main>
 
  <a
