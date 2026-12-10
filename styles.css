@@ -355,7 +355,37 @@ h1, h2, h3 { line-height: 1.13; }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .form-submit { width: 100%; margin-block: 0.2rem 0.7rem; }
 .form-note { line-height: 1.5; }
-.form-status { min-height: 1.3em; margin: 0.55rem 0 0; color: var(--accent); font-size: 0.75rem; }
+.form-status {
+  margin: 0;
+  border-radius: 0.6rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.form-status:not(:empty) {
+  margin-top: 0.85rem;
+  border: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  background: var(--accent-soft);
+}
+
+.form-status.is-sending,
+.form-status.is-success {
+  color: var(--accent-dark);
+}
+
+.form-status.is-error:not(:empty) {
+  border-color: #efc4c0;
+  background: #fff1f0;
+  color: #a32016;
+}
+
+:root[data-theme="dark"] .form-status.is-error:not(:empty) {
+  border-color: #63342f;
+  background: #301d1a;
+  color: #ffaaa1;
+}
 
 .whatsapp-float {
   position: fixed;
