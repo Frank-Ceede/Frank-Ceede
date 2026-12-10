@@ -140,8 +140,9 @@ if (contactForm && formStatus) {
     const originalLabel = submitLabel?.textContent || "Send enquiry";
     const fields = Object.fromEntries(new FormData(contactForm).entries());
 
-    formStatus.classList.remove("is-success", "is-error");
-    formStatus.textContent = "";
+   formStatus.classList.remove("is-success", "is-error", "is-sending");
+formStatus.classList.add("is-sending");
+formStatus.textContent = "Sending your enquiry…";
     if (submitButton) submitButton.disabled = true;
     if (submitLabel) submitLabel.textContent = "Sending…";
 
