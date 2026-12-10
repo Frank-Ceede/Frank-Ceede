@@ -131,28 +131,53 @@ if ("IntersectionObserver" in window && observedSections.length) {
 // This static site prepares an email draft; the visitor reviews and sends it
 // through their own email app, so no message is stored on this website.
 if (contactForm && formStatus) {
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
 
-    const formData = new FormData(contactForm);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const interest = String(formData.get("interest") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-    const subject = encodeURIComponent(`Project enquiry from ${name}`);
-    const body = encodeURIComponent([
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Interested in: ${interest}`,
-      "",
-      message,
-    ].join("\n"));
+    const submitButton = contactForm.querySelector("[type='submit']");
+    const submitLabel = submitButton?.querySelector(".submit-label");
+    const originalLabel = submitLabel?.textContent || "Send enquiry";
+    const fields = Object.fromEntries(new FormData(contactForm).entries());
 
-    formStatus.textContent = "Your email app should open with a draft ready. If it does not, email frankceede@gmail.com directly.";
-    window.location.href = `mailto:frankceede@gmail.com?subject=${subject}&body=${body}`;
+    formStatus.classList.remove("is-success", "is-error");
+    formStatus.textContent = "";
+    if (submitButton) submitButton.disabled = true;
+    if (submitLabel) submitLabel.textContent = "Sending…";
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(fields)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || String(result.success) !== "true") {
+        const needsActivation = /activat/i.test(result.message || "");
+        throw new Error(
+          needsActivation
+            ? "Check frankylinelunganyi@gmail.com for the FormSubmit activation email, then try again."
+            : (result.message || "Your enquiry could not be sent. Please try again.")
+        );
+      }
+
+      contactForm.reset();
+      formStatus.classList.add("is-success");
+      formStatus.textContent =
+        "Thank you for contacting me. I’ve received your message and will reply shortly.";
+    } catch (error) {
+      formStatus.classList.add("is-error");
+      formStatus.textContent = error instanceof TypeError
+        ? "We couldn’t connect to the form service. Please try again or contact Frank on WhatsApp."
+        : (error.message || "Your enquiry could not be sent. Please try again.");
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+      if (submitLabel) submitLabel.textContent = originalLabel;
+    }
   });
 }
-
-const currentYear = document.querySelector("#current-year");
-if (currentYear) currentYear.textContent = String(new Date().getFullYear());
