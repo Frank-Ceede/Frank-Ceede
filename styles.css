@@ -217,7 +217,6 @@ h1, h2, h3 { line-height: 1.13; }
   background: transparent;
   isolation: isolate;
 }
-
 .portrait {
   position: absolute;
   inset: auto 0 0;
@@ -226,7 +225,6 @@ h1, h2, h3 { line-height: 1.13; }
   object-fit: contain;
   object-position: center bottom;
 }
-
 .portrait-caption {
   position: absolute;
   right: 1rem;
@@ -335,7 +333,7 @@ h1, h2, h3 { line-height: 1.13; }
 .contact-section { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: start; gap: clamp(2.5rem, 8vw, 7rem); padding-block: 7.2rem; }
 .contact-intro > p:not(.eyebrow) { max-width: 420px; margin-block: 1.1rem 2rem; color: var(--muted); font-size: 0.91rem; }
 .contact-details { display: grid; gap: 0.95rem; }
-.contact-details > a, .contact-location { width: fit-content; display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+.contact-details > a, .contact-location, .contact-email { width: fit-content; display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
 .contact-details > a:hover strong { color: var(--accent); }
 .contact-detail-icon { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--surface); color: var(--accent); font-size: 1rem; font-weight: 700; }
 .contact-details small, .contact-details strong { display: block; }
@@ -353,39 +351,16 @@ h1, h2, h3 { line-height: 1.13; }
 .form-field textarea { min-height: 120px; resize: vertical; }
 .form-field input::placeholder, .form-field textarea::placeholder { color: color-mix(in srgb, var(--muted) 72%, transparent); }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.form-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-submit { width: 100%; margin-block: 0.2rem 0.7rem; }
+.form-submit:disabled { opacity: 0.7; cursor: wait; transform: none; }
 .form-note { line-height: 1.5; }
-.form-status {
-  margin: 0;
-  border-radius: 0.6rem;
-  color: var(--accent);
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-
-.form-status:not(:empty) {
-  margin-top: 0.85rem;
-  border: 1px solid var(--line);
-  padding: 0.8rem 1rem;
-  background: var(--accent-soft);
-}
-
-.form-status.is-sending,
-.form-status.is-success {
-  color: var(--accent-dark);
-}
-
-.form-status.is-error:not(:empty) {
-  border-color: #efc4c0;
-  background: #fff1f0;
-  color: #a32016;
-}
-
-:root[data-theme="dark"] .form-status.is-error:not(:empty) {
-  border-color: #63342f;
-  background: #301d1a;
-  color: #ffaaa1;
-}
+.form-status { margin: 0; border-radius: 0.6rem; color: var(--accent); font-size: 0.82rem; line-height: 1.5; }
+.form-status:not(:empty) { margin-top: 0.85rem; border: 1px solid var(--line); padding: 0.8rem 1rem; background: var(--accent-soft); }
+.form-status.is-sending { color: var(--accent-dark); }
+.form-status.is-success { color: var(--accent-dark); }
+.form-status.is-error:not(:empty) { border-color: #efc4c0; background: #fff1f0; color: #a32016; }
+:root[data-theme="dark"] .form-status.is-error:not(:empty) { border-color: #63342f; background: #301d1a; color: #ffaaa1; }
 
 .whatsapp-float {
   position: fixed;
@@ -396,22 +371,19 @@ h1, h2, h3 { line-height: 1.13; }
   gap: 15px;
   text-decoration: none;
   z-index: 9999;
-  transition: transform 0.3s;
 }
-
 .chat-text {
-  background: #25d366;
+  background: #25D366;
   color: white;
   padding: 12px 22px;
   border-radius: 30px;
   font-size: 16px;
   font-weight: bold;
 }
-
 .whatsapp-icon {
   width: 65px;
   height: 65px;
-  background: #25d366;
+  background: #25D366;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -420,30 +392,10 @@ h1, h2, h3 { line-height: 1.13; }
   font-size: 38px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
-
 .whatsapp-float:hover {
   transform: scale(1.05);
+  transition: 0.3s;
 }
-
-@media (max-width: 600px) {
-  .whatsapp-float {
-    right: 15px;
-    bottom: 20px;
-  }
-
-  .chat-text {
-    font-size: 13px;
-    padding: 10px 15px;
-  }
-
-  .whatsapp-icon {
-    width: 55px;
-    height: 55px;
-    font-size: 32px;
-  }
-}
-
-
 
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -531,6 +483,12 @@ h1, h2, h3 { line-height: 1.13; }
   .skill-list, .form-row { grid-template-columns: 1fr; }
   .skills-panel { padding: 0.85rem; }
   .skill-item { min-height: 64px; }
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float { right: 15px; bottom: 20px; }
+  .chat-text { font-size: 13px; padding: 10px 15px; }
+  .whatsapp-icon { width: 55px; height: 55px; font-size: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
